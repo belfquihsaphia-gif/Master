@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141114">
+<title>Mes Masters 2027</title>
+<style>
+:root{
+  --rasp:#c2185b; --rasp2:#e0457b; --rasp-soft:#f9d3e1;
+  --gold:#c8a24a; --gold2:#e9d18f; --gold-soft:#f7edd3;
+  --black:#141114; --ink:#1d1a1d; --muted:#8a7d84;
+  --pink:#fbe4ec; --pink2:#fdf4f7; --white:#fff;
+  --line:#f1d9e2; --r:18px;
+  --sh:0 6px 24px rgba(194,24,91,.08);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:var(--font);color:var(--ink);font-size:15px;line-height:1.5;min-height:100vh;
+  background:radial-gradient(700px 500px at 100% 0%,rgba(224,69,123,.10),transparent 60%),
+             radial-gradient(600px 500px at 0% 100%,rgba(200,162,74,.10),transparent 60%),var(--pink2)}
+h1,h2,h3,h4{margin:0 0 .4em;font-weight:700;letter-spacing:-.2px}
+h1{font-size:clamp(1.5rem,3.5vw,2rem)} h2{font-size:1.2rem} h3{font-size:1.02rem}
+a{color:var(--rasp)}
+button,input,select,textarea{font-family:inherit;font-size:15px;color:var(--ink)}
+button{cursor:pointer}
+.muted{color:var(--muted)} .small{font-size:.84rem} .tiny{font-size:.74rem}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap} .between{justify-content:space-between} .grow{flex:1;min-width:0}
+.hidden{display:none!important}
+
+/* Header */
+.top{position:sticky;top:0;z-index:20;background:var(--black);color:#fff;padding:14px clamp(14px,3vw,32px) 0;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.brand{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.brand b{font-size:1.25rem;color:var(--gold2);letter-spacing:.3px}
+.brand span{font-size:.75rem;color:#bfb3b9;letter-spacing:2px;text-transform:uppercase}
+.tabs{position:relative;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:12px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{position:relative;z-index:1;border:none;background:none;color:#cfc4ca;padding:8px 16px;border-radius:999px;font-size:.9rem;font-weight:500;white-space:nowrap;transition:color .25s}
+.tabs button:hover{color:#fff}
+.tabs button.on{color:#fff}
+.tabs .ind{position:absolute;top:0;height:37px;border-radius:999px;background:var(--rasp);box-shadow:0 4px 14px rgba(194,24,91,.45);transition:left .35s cubic-bezier(.3,.8,.3,1),width .35s cubic-bezier(.3,.8,.3,1)}
+
+/* Layout */
+main{max-width:1200px;margin:0 auto;padding:24px clamp(14px,3vw,32px) 80px}
+#view.enter{animation:enter .4s ease both}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.head p{margin:0}
+.kick{font-size:.72rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);font-weight:600}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gauto{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+@media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.g2,.g3{grid-template-columns:1fr}}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
+.card.dark{background:var(--black);color:#fff;border-color:#2a2329}
+.card.dark .muted{color:#b6aab0}
+.card.pink{background:linear-gradient(160deg,var(--pink),#fff)}
+.card.goldc{background:linear-gradient(160deg,var(--gold-soft),#fff)}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.ch h3{margin:0}
+.stat b{display:block;font-size:1.9rem;line-height:1.1}
+.stat span{font-size:.8rem;color:var(--muted)}
+.card.dark .stat b{color:var(--gold2)}
+.empty{text-align:center;color:var(--muted);padding:24px 12px;border:1.5px dashed var(--line);border-radius:14px;background:rgba(255,255,255,.6)}
+.sep{height:1px;background:var(--line);margin:14px 0}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:999px;padding:9px 18px;font-weight:600;font-size:.88rem;background:var(--rasp);color:#fff;text-decoration:none;transition:transform .15s,box-shadow .2s,background .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(194,24,91,.3)}
+.btn:active{transform:scale(.97)}
+.btn.black{background:var(--black)}
+.btn.black:hover{box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.btn.gold{background:var(--gold);color:#fff}
+.btn.gold:hover{box-shadow:0 6px 16px rgba(200,162,74,.35)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.btn.sm{padding:6px 12px;font-size:.8rem}
+.btn.xs{padding:3px 10px;font-size:.74rem}
+.btn.danger{background:#fff;color:var(--rasp);border:1px solid var(--rasp-soft)}
+.lnk{background:none;border:none;color:var(--muted);font-size:.82rem;padding:4px 6px;border-radius:8px}
+.lnk:hover{color:var(--rasp);background:var(--pink)}
+
+/* Chips & tags */
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:.8rem;transition:.2s}
+.chip:hover{border-color:var(--rasp2)}
+.chip.on{background:var(--black);color:#fff;border-color:var(--black)}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:600;background:var(--pink);color:var(--rasp)}
+.st-etudier{background:#eee9ec;color:#5f545a}
+.st-preparer{background:var(--pink);color:var(--rasp)}
+.st-encours{background:var(--gold-soft);color:#8a6a1c}
+.st-envoye{background:var(--black);color:var(--gold2)}
+.st-attente{background:#f4efe3;color:#7d6a3a}
+.st-entretien{background:var(--rasp-soft);color:#9c0f48}
+.st-acceptee{background:var(--rasp);color:#fff}
+.st-refusee{background:#ddd6da;color:#544a50}
+.st-liste{background:#fff;color:#8a6a1c;border:1px solid var(--gold)}
+.dl-urgent{color:var(--rasp);font-weight:700}
+.dl-soon{color:#a37f22;font-weight:600}
+.dl-past{color:var(--muted)}
+
+/* Forms */
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.field label{font-size:.76rem;font-weight:600;color:var(--muted)}
+.input,.field input,.field select,.field textarea{width:100%;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:#fff;outline:none;transition:.2s}
+.input:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--rasp2);box-shadow:0 0 0 3px rgba(224,69,123,.12)}
+textarea{resize:vertical}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.fg .full{grid-column:1/-1}
+@media(max-width:560px){.fg{grid-template-columns:1fr}}
+.check{appearance:none;-webkit-appearance:none;width:22px;height:22px;flex:none;border-radius:7px;border:2px solid var(--rasp2);background:#fff;display:grid;place-items:center;cursor:pointer;margin:0;transition:.2s}
+.check:checked{background:var(--rasp);border-color:var(--rasp)}
+.check:checked::after{content:"✓";color:#fff;font-size:13px;font-weight:700}
+
+/* Progress */
+.bar{height:7px;border-radius:99px;background:var(--pink);overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--rasp2),var(--rasp));transition:width .6s ease}
+.bar.goldb i{background:linear-gradient(90deg,var(--gold2),var(--gold))}
+
+/* Master cards */
+.mcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--sh);cursor:pointer;transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column;gap:2px}
+.mcard:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(194,24,91,.14)}
+.mcard h3{margin:8px 0 0}
+.mcard p{margin:0}
+.mc-top{display:flex;justify-content:space-between;align-items:center}
+.star{border:none;background:none;font-size:1.2rem;color:#e3d6dc;padding:0 2px;transition:.2s}
+.star.on{color:var(--gold)}
+.star:hover{transform:scale(1.15)}
+.mcard .btn{align-self:flex-start;margin-top:10px}
+
+/* Items */
+.item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--pink2);border:1px solid var(--line);margin-bottom:8px}
+.item .t{flex:1;min-width:0;word-break:break-word}
+.item.done .t .nm{text-decoration:line-through;color:var(--muted)}
+.item a.file{font-size:.8rem;text-decoration:none}
+.list-click{cursor:pointer;transition:.2s}
+.list-click:hover{background:#fff;border-color:var(--rasp-soft)}
+.info{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.info div{background:var(--pink2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.info small{display:block;font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
+.pre{white-space:pre-wrap;margin:0}
+
+/* Table */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.86rem}
+th{text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line)}
+tr.click{cursor:pointer} tr.click:hover td{background:var(--pink2)}
+
+/* Kanban */
+.kanban{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:12px;overflow-x:auto;padding-bottom:12px}
+.col{background:rgba(255,255,255,.6);border:1px dashed var(--line);border-radius:16px;padding:10px;min-height:180px;transition:background .2s}
+.col.over{background:var(--pink)}
+.col h4{display:flex;justify-content:space-between;font-size:.86rem;margin:2px 4px 10px}
+.kc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;cursor:grab;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+.kc.drag{opacity:.4}
+.kc select{width:100%;margin-top:8px;padding:5px 8px;border-radius:8px;border:1px solid var(--line);font-size:.78rem;background:var(--pink2)}
+
+/* Letters */
+.lgrid{display:grid;grid-template-columns:260px minmax(0,1fr) 280px;gap:16px;align-items:start}
+@media(max-width:1050px){.lgrid{grid-template-columns:240px minmax(0,1fr)}.lside2{grid-column:1/-1}}
+@media(max-width:700px){.lgrid{grid-template-columns:1fr}}
+.litem{padding:10px 12px;border-radius:12px;cursor:pointer;margin-bottom:6px;border:1px solid transparent;transition:.2s}
+.litem:hover{background:var(--pink2)}
+.litem.on{background:var(--pink);border-color:var(--rasp-soft)}
+.editor{width:100%;min-height:460px;padding:18px;border-radius:14px;border:1px solid var(--line);font-size:15px;line-height:1.7;outline:none;background:#fff}
+.editor:focus{border-color:var(--rasp2)}
+.ck{display:flex;gap:8px;align-items:flex-start;font-size:.84rem;margin-bottom:7px}
+.ck i{font-style:normal;flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.7rem;font-weight:700}
+.ck.ok i{background:var(--rasp);color:#fff}
+.ck.no i{background:#eee5e9;color:var(--muted)}
+details summary{cursor:pointer;font-weight:600;margin-bottom:6px}
+.tips p{margin:0 0 8px;font-size:.85rem}
+
+/* Docs */
+.dcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:6px;transition:transform .2s}
+.dcard:hover{transform:translateY(-2px)}
+.dic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--black);color:var(--gold2);font-weight:700;font-size:.72rem;flex:none}
+
+/* Timeline */
+.tl .ev{display:flex;gap:14px;align-items:center;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:8px}
+.tl .date{flex:none;width:54px;text-align:center;border-radius:12px;background:var(--black);color:#fff;padding:6px 0;line-height:1.1}
+.tl .date b{display:block;font-size:1.2rem;color:var(--gold2)}
+.tl .date span{font-size:.68rem;text-transform:uppercase}
+.mhd{font-size:.78rem;text-transform:uppercase;letter-spacing:2px;color:var(--gold);font-weight:700;margin:18px 0 8px}
+
+/* Modal & toast */
+.mwrap{position:fixed;inset:0;z-index:50;background:rgba(20,17,20,.45);display:flex;align-items:center;justify-content:center;padding:14px;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.modal{width:min(620px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:22px;padding:22px;box-shadow:0 30px 70px rgba(0,0,0,.25);animation:up .3s ease}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.mhead h3{margin:0;font-size:1.15rem}
+.x{border:none;background:var(--pink);width:34px;height:34px;border-radius:50%;font-size:.9rem}
+.mfoot{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:8px}
+@media(max-width:560px){.mwrap{align-items:flex-end;padding:0}.modal{border-radius:22px 22px 0 0;padding-bottom:calc(22px + env(safe-area-inset-bottom))}}
+#toasts{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{background:var(--black);color:#fff;padding:10px 18px;border-radius:999px;font-size:.86rem;box-shadow:0 10px 26px rgba(0,0,0,.25);animation:up .3s ease}
+
+#print-area{display:none}
+@media print{
+  body{background:#fff}
+  body>*:not(#print-area){display:none!important}
+  #print-area{display:block}
+  .paper{font-family:Georgia,"Times New Roman",serif;font-size:12pt;line-height:1.55;color:#000;white-space:pre-wrap}
+  @page{margin:2.2cm}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>Mes Masters</b><span>Candidatures 2027</span></div>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+<main><div id="view"></div></main>
+<div id="modal-root"></div>
+<div id="toasts"></div>
+<div id="print-area"></div>
+
+<script data-cfasync="false">
+'use strict';
+/* =====================================================
+   MES MASTERS 2027 — données 100 % locales (navigateur)
+   ===================================================== */
+
+const TITLE='Mes Masters 2027';
+const LS_KEY='mes-masters-chill-state';
+const STATUSES=[
+  {id:'etudier',l:'À étudier'},{id:'preparer',l:'À préparer'},{id:'encours',l:'Dossier en cours'},
+  {id:'envoye',l:'Dossier envoyé'},{id:'attente',l:'En attente'},{id:'entretien',l:'Entretien prévu'},
+  {id:'acceptee',l:'Acceptée'},{id:'refusee',l:'Refusée'},{id:'liste',l:'Liste d’attente'}
+];
+const SENT=['envoye','attente','entretien','acceptee','refusee','liste'];
+const PLATFORMS=['Mon Master','eCandidat','Candidature directe (site de la fac)','Campus France','Autre'];
+const DOC_CATS=['CV','Lettre de motivation','Relevé de notes','Diplôme','Attestation','Justificatif','Recommandation','Autre'];
+const DEFAULT_REQS=['CV','Lettre de motivation','Relevés de notes de licence','Relevé de notes du bac','Diplôme du bac','Pièce d’identité','Lettre de recommandation','Attestation de réussite','Projet professionnel','Certificat de langue'];
+const TABS=[['accueil','Accueil'],['masters','Mes masters'],['candidatures','Candidatures'],['lettres','Lettres'],['documents','Documents'],['echeances','Échéances'],['villes','Villes'],['reglages','Réglages']];
+const MONTHS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const MONTHS_S=['janv','févr','mars','avr','mai','juin','juil','août','sept','oct','nov','déc'];
+
+/* ---------- Utils ---------- */
+const $=(s,el=document)=>el.querySelector(s);
+const $$=(s,el=document)=>Array.from(el.querySelectorAll(s));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const dkey=(d=new Date())=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseKey=k=>{const [y,m,d]=String(k).split('-').map(Number);return new Date(y,(m||1)-1,d||1);};
+function daysUntil(k){const t=parseKey(dkey());return Math.round((parseKey(k)-t)/864e5);}
+function fmtDate(k){if(!k)return '';const d=parseKey(k);return `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;}
+function dlLabel(n){if(n<0)return `passé (${-n} j)`;if(n===0)return 'aujourd’hui';if(n===1)return 'demain';return `J-${n}`;}
+function dlClass(n){return n<0?'dl-past':n<=7?'dl-urgent':n<=30?'dl-soon':'';}
+function normUrl(u){u=String(u||'').trim();if(!u)return '';return /^https?:\/\//i.test(u)?u:'https://'+u;}
+function fmtSize(b){if(!b)return '';if(b<1024)return b+' o';if(b<1048576)return Math.round(b/1024)+' Ko';return (b/1048576).toFixed(1)+' Mo';}
+function wordCount(t){return (String(t||'').trim().match(/\S+/g)||[]).length;}
+function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;$('#toasts').appendChild(t);setTimeout(()=>{t.style.transition='.3s';t.style.opacity=0;setTimeout(()=>t.remove(),300);},2400);}
+function statusOf(id){return STATUSES.find(s=>s.id===id)||STATUSES[0];}
+function guessCat(name){const n=String(name||'').toLowerCase();
+  if(/\bcv\b|curriculum/.test(n))return 'CV';if(/motiv/.test(n))return 'Lettre de motivation';if(/relev/.test(n))return 'Relevé de notes';
+  if(/dipl/.test(n))return 'Diplôme';if(/recommand/.test(n))return 'Recommandation';if(/attest|certificat/.test(n))return 'Attestation';
+  if(/identit|passeport|justif/.test(n))return 'Justificatif';return 'Autre';}
+
+/* ---------- Stockage (IndexedDB + secours localStorage) ---------- */
+let DB=null;
+function openDB(){return new Promise(res=>{try{const r=indexedDB.open('mes-masters-chill',1);
+  r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('kv'))d.createObjectStore('kv');if(!d.objectStoreNames.contains('files'))d.createObjectStore('files');};
+  r.onsuccess=()=>{DB=r.result;res(DB);};r.onerror=()=>res(null);r.onblocked=()=>res(null);}catch(e){res(null);}});}
+function idbPut(store,key,val){return new Promise((res,rej)=>{try{const tx=DB.transaction(store,'readwrite');tx.objectStore(store).put(val,key);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);}catch(e){rej(e);}});}
+function idbGet(store,key){return new Promise((res,rej)=>{try{const r=DB.transaction(store).objectStore(store).get(key);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);}catch(e){rej(e);}});}
+function idbDel(store,key){return new Promise((res,rej)=>{try{const tx=DB.transaction(store,'readwrite');tx.objectStore(store).delete(key);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);}catch(e){rej(e);}});}
+
+function defaultState(){return {name:'',masters:[],letters:[],docs:[],events:[],cities:{}};}
+let S=defaultState();
+let saveT=null;
+function save(){clearTimeout(saveT);saveT=setTimeout(persist,300);}
+async function persist(){
+  try{ if(DB){await idbPut('kv','state',S);return;} }catch(e){console.warn(e);}
+  try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){toast('⚠️ Sauvegarde impossible');}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist();});
+
+/* Fichiers (PDF, images…) */
+const URLS={};
+async function putFile(file){ if(!DB){toast('⚠️ Ton navigateur ne permet pas de stocker des fichiers ici');return null;}
+  const id=uid(); await idbPut('files',id,file); return {fileId:id,fileName:file.name,size:file.size,type:file.type}; }
+async function fileURL(id){ if(!id||!DB)return null; if(URLS[id])return URLS[id]; try{const b=await idbGet('files',id); if(!b)return null; return URLS[id]=URL.createObjectURL(b);}catch(e){return null;} }
+async function removeFile(id){ if(!id||!DB)return; try{await idbDel('files',id);}catch(e){} if(URLS[id]){URL.revokeObjectURL(URLS[id]);delete URLS[id];} }
+function pickFile(accept){return new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept=accept||'application/pdf,image/*,.doc,.docx,.odt';i.style.display='none';document.body.appendChild(i);i.onchange=()=>{res(i.files[0]||null);i.remove();};i.click();});}
+/* Les liens <a data-file> reçoivent leur adresse après l’affichage */
+async function hydrate(root){ for(const a of $$('a[data-file]',root)){ const u=await fileURL(a.dataset.file); if(u){a.href=u;} else {a.removeAttribute('href');a.style.opacity=.5;a.title='Fichier introuvable';} } }
+
+/* ---------- Données dérivées ---------- */
+const getM=id=>S.masters.find(m=>m.id===id);
+const getDoc=id=>S.docs.find(d=>d.id===id);
+const getL=id=>S.letters.find(l=>l.id===id);
+function reqPct(m){const r=m.reqs||[];return r.length?Math.round(r.filter(x=>x.done).length/r.length*100):0;}
+function allDeadlines(){
+  const out=[];
+  S.masters.forEach(m=>{
+    if(m.openDate)out.push({date:m.openDate,title:'Ouverture des candidatures',sub:m.name,kind:'Ouverture',mid:m.id});
+    if(m.deadline)out.push({date:m.deadline,title:'Date limite',sub:m.name,kind:'Date limite',mid:m.id});
+    if(m.interview)out.push({date:m.interview,title:'Entretien',sub:m.name,kind:'Entretien',mid:m.id});
+    if(m.resultDate)out.push({date:m.resultDate,title:'Résultats',sub:m.name,kind:'Résultats',mid:m.id});
+  });
+  S.events.forEach(e=>{const m=getM(e.mid);out.push({date:e.date,title:e.title,sub:m?m.name:(e.note||''),kind:'Perso',mid:e.mid||null,eid:e.id});});
+  return out.filter(e=>e.date).map(e=>({...e,days:daysUntil(e.date)})).sort((a,b)=>a.date.localeCompare(b.date));
+}
+
+/* ---------- UI ---------- */
+const UI={tab:'accueil',mid:null,lid:null,q:'',stF:'all',mView:'cards',docCat:'all',showPast:false};
+const VIEWS={},AFTER={},ACT={},CHG={},INP={};
+
+function buildTabs(){
+  $('#tabs').innerHTML='<span class="ind" id="ind"></span>'+TABS.map(([id,l])=>`<button data-a="tab" data-tab="${id}">${l}</button>`).join('');
+}
+function updateTabs(){
+  $$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===UI.tab));
+  const on=$('#tabs button.on'),ind=$('#ind'); if(!on||!ind)return;
+  ind.style.left=on.offsetLeft+'px'; ind.style.width=on.offsetWidth+'px';
+  const nav=$('#tabs'); const l=on.offsetLeft-nav.clientWidth/2+on.offsetWidth/2; nav.scrollTo({left:Math.max(0,l),behavior:'smooth'});
+}
+function render(anim=true){
+  const v=$('#view'); let h='';
+  try{h=VIEWS[UI.tab]();}catch(e){console.error(e);h=`<div class="card"><h3>Oups…</h3><p class="muted">${esc(e.message)}</p></div>`;}
+  const y=window.scrollY; v.innerHTML=h;
+  if(anim){v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter');} else window.scrollTo(0,y);
+  hydrate(v); if(AFTER[UI.tab])AFTER[UI.tab](v); updateTabs();
+}
+function go(tab){UI.tab=tab;render(true);window.scrollTo({top:0,behavior:'smooth'});}
+const refresh=()=>render(false);
+
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-stop]'))return;
+  const el=e.target.closest('[data-a]'); if(!el)return;
+  const f=ACT[el.dataset.a]; if(f){ if(el.tagName==='BUTTON'||el.tagName==='A')e.preventDefault(); f(el,e); }
+});
+document.addEventListener('change',e=>{const el=e.target.closest('[data-c]');if(el&&CHG[el.dataset.c])CHG[el.dataset.c](el,e);});
+document.addEventListener('input',e=>{const el=e.target.closest('[data-i]');if(el&&INP[el.dataset.i])INP[el.dataset.i](el,e);});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){const m=$$('.mwrap').pop();if(m)m.remove();}
+  if(e.key==='Enter'){const el=e.target.closest('[data-enter]');if(el&&ACT[el.dataset.enter]){e.preventDefault();ACT[el.dataset.enter](el,e);}}
+});
+window.addEventListener('resize',()=>updateTabs());
+
+/* Modale */
+function modal(title,body,onSave,opts={}){
+  const w=document.createElement('div');w.className='mwrap';
+  w.innerHTML=`<div class="modal"><div class="mhead"><h3>${title}</h3><button class="x" type="button" aria-label="Fermer">✕</button></div>
+   <form autocomplete="off">${body}<div class="mfoot">${opts.extra||''}<button type="button" class="btn ghost" data-close>${onSave?'Annuler':'Fermer'}</button>${onSave?`<button type="submit" class="btn">${opts.save||'Enregistrer'}</button>`:''}</div></form></div>`;
+  $('#modal-root').appendChild(w);
+  const close=()=>w.remove();
+  $('.x',w).onclick=close; $('[data-close]',w).onclick=close;
+  w.addEventListener('mousedown',e=>{if(e.target===w)close();});
+  const form=$('form',w);
+  form.addEventListener('submit',async e=>{e.preventDefault();if(!onSave)return close();const r=await onSave(formData(form),form);if(r!==false)close();});
+  if(opts.onOpen)opts.onOpen(w,form,close);
+  return {w,form,close};
+}
+function formData(form){const o={};$$('[name]',form).forEach(el=>{if(el.type==='file')return;o[el.name]=el.type==='checkbox'?el.checked:String(el.value).trim();});return o;}
+const F={
+  text:(n,l,v='',ph='',c='')=>`<div class="field ${c}"><label>${l}</label><input name="${n}" value="${esc(v)}" placeholder="${esc(ph)}"></div>`,
+  date:(n,l,v='',c='')=>`<div class="field ${c}"><label>${l}</label><input type="date" name="${n}" value="${esc(v||'')}"></div>`,
+  area:(n,l,v='',ph='',rows=3,c='full')=>`<div class="field ${c}"><label>${l}</label><textarea name="${n}" rows="${rows}" placeholder="${esc(ph)}">${esc(v)}</textarea></div>`,
+  sel:(n,l,opts,v='',c='')=>`<div class="field ${c}"><label>${l}</label><select name="${n}">${opts.map(o=>{const [val,t]=Array.isArray(o)?o:[o,o];return `<option value="${esc(val)}" ${String(val)===String(v)?'selected':''}>${esc(t)}</option>`;}).join('')}</select></div>`,
+  file:(l,c='full')=>`<div class="field ${c}"><label>${l}</label><input type="file" name="__file" accept="application/pdf,image/*,.doc,.docx,.odt"></div>`
+};
+const empty=(t,btn='')=>`<div class="empty">${t}${btn?`<div style="margin-top:10px">${btn}</div>`:''}</div>`;
+const bar=(p,c='')=>`<div class="bar ${c}"><i style="width:${Math.max(0,Math.min(100,p))}%"></i></div>`;
+function head(kick,title,sub,actions=''){return `<div class="head"><div><div class="kick">${kick}</div><h1>${title}</h1>${sub?`<p class="muted">${sub}</p>`:''}</div><div class="row">${actions}</div></div>`;}
+
+Object.assign(ACT,{tab:el=>{UI.mid=null;go(el.dataset.tab);}});
+
+/* =====================================================
+   ACCUEIL
+   ===================================================== */
+VIEWS.accueil=()=>{
+  const n=S.masters.length, sent=S.masters.filter(m=>SENT.includes(m.status)).length;
+  const acc=S.masters.filter(m=>m.status==='acceptee').length;
+  const allReqs=S.masters.flatMap(m=>m.reqs||[]); const docP=allReqs.length?Math.round(allReqs.filter(r=>r.done).length/allReqs.length*100):0;
+  const up=allDeadlines().filter(d=>d.days>=0).slice(0,5);
+  const favs=S.masters.filter(m=>m.fav);
+  const toDo=S.masters.filter(m=>!SENT.includes(m.status)&&m.deadline&&daysUntil(m.deadline)>=0).sort((a,b)=>a.deadline.localeCompare(b.deadline)).slice(0,4);
+  const h=new Date().getHours(), hello=h<12?'Bonjour':h<18?'Bon après-midi':'Bonsoir';
+  return `${head(new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}),`${hello}${S.name?', '+esc(S.name):''} 🤍`,'Ton espace pour organiser tes candidatures en master, tranquillement.',`<button class="btn" data-a="newMaster">＋ Ajouter un master</button>`)}
+  <div class="grid g4" style="margin-bottom:16px">
+    <div class="card dark stat"><b>${n}</b><span>masters suivis</span></div>
+    <div class="card stat"><b>${sent}</b><span>dossiers envoyés</span></div>
+    <div class="card stat"><b style="color:var(--rasp)">${acc}</b><span>acceptations</span></div>
+    <div class="card goldc stat"><b>${docP}%</b><span>documents prêts</span>${bar(docP,'goldb')}</div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><div class="ch"><h3>Prochaines échéances</h3><button class="btn xs ghost" data-a="tab" data-tab="echeances">Tout voir</button></div>
+      ${up.length?`<div class="tl">${up.map(evHTML).join('')}</div>`:empty('Aucune date à venir. Ajoute les dates limites dans tes fiches master.')}</div>
+    <div class="card pink"><div class="ch"><h3>À envoyer en priorité</h3></div>
+      ${toDo.length?toDo.map(m=>`<div class="item list-click" data-a="openMaster" data-id="${m.id}"><div class="t"><b>${esc(m.name)}</b><div class="small muted">${esc(m.univ||'')} · dossier ${reqPct(m)}%</div>${bar(reqPct(m))}</div><span class="small ${dlClass(daysUntil(m.deadline))}">${dlLabel(daysUntil(m.deadline))}</span></div>`).join(''):empty('Rien d’urgent pour l’instant ✨')}</div>
+  </div>
+  <div class="card" style="margin-top:16px"><div class="ch"><h3>★ Mes favoris</h3><button class="btn xs ghost" data-a="tab" data-tab="masters">Mes masters</button></div>
+    ${favs.length?`<div class="grid gauto">${favs.map(masterCard).join('')}</div>`:empty('Touche l’étoile d’un master pour le retrouver ici.')}</div>`;
+};
+
+/* =====================================================
+   MES MASTERS
+   ===================================================== */
+function masterCard(m){
+  const st=statusOf(m.status),p=reqPct(m),dl=m.deadline?daysUntil(m.deadline):null;
+  return `<div class="mcard" data-a="openMaster" data-id="${m.id}">
+    <div class="mc-top"><span class="tag st-${st.id}">${st.l}</span><button class="star ${m.fav?'on':''}" data-a="fav" data-id="${m.id}" title="Favori">★</button></div>
+    <h3>${esc(m.name)}</h3>
+    <p class="small muted">${esc(m.univ||'Université à préciser')}${m.city?' · '+esc(m.city):''}</p>
+    ${m.parcours?`<p class="small">${esc(m.parcours)}</p>`:''}
+    ${bar(p)}
+    <div class="row between tiny"><span class="muted">Dossier ${p}%</span>${dl!==null?`<span class="${dlClass(dl)}">Limite : ${dlLabel(dl)}</span>`:''}</div>
+    ${m.link?`<a class="btn sm gold" data-stop href="${esc(normUrl(m.link))}" target="_blank" rel="noopener">Site officiel ↗</a>`:''}
+  </div>`;
+}
+function filteredMasters(){
+  const q=UI.q.toLowerCase();
+  return S.masters.filter(m=>(UI.stF==='all'||m.status===UI.stF)&&(!q||[m.name,m.univ,m.city,m.parcours,m.spec].join(' ').toLowerCase().includes(q)))
+    .sort((a,b)=>(b.fav?1:0)-(a.fav?1:0)||(a.deadline||'9999').localeCompare(b.deadline||'9999'));
+}
+function mastersListHTML(){
+  const list=filteredMasters();
+  if(!S.masters.length)return empty('Ajoute ton premier master pour commencer 🎓',`<button class="btn" data-a="newMaster">＋ Ajouter un master</button>`);
+  if(!list.length)return empty('Aucun master ne correspond à ta recherche.');
+  if(UI.mView==='table')return `<div class="card scroll"><table><thead><tr><th>Master</th><th>Université</th><th>Ville</th><th>Date limite</th><th>Frais</th><th>Statut</th><th>Dossier</th></tr></thead><tbody>
+    ${list.map(m=>`<tr class="click" data-a="openMaster" data-id="${m.id}"><td><b>${esc(m.name)}</b>${m.parcours?`<div class="tiny muted">${esc(m.parcours)}</div>`:''}</td><td>${esc(m.univ||'—')}</td><td>${esc(m.city||'—')}</td><td>${m.deadline?`${fmtDate(m.deadline)}<div class="tiny ${dlClass(daysUntil(m.deadline))}">${dlLabel(daysUntil(m.deadline))}</div>`:'—'}</td><td>${esc(m.fees||'—')}</td><td><span class="tag st-${m.status}">${statusOf(m.status).l}</span></td><td>${reqPct(m)}%</td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="grid gauto">${list.map(masterCard).join('')}</div>`;
+}
+VIEWS.masters=()=>{
+  if(UI.mid&&getM(UI.mid))return masterDetail(getM(UI.mid));
+  return `${head('Ma base de données','Mes masters',`${S.masters.length} master${S.masters.length>1?'s':''} enregistré${S.masters.length>1?'s':''}`,`<button class="btn" data-a="newMaster">＋ Ajouter un master</button>`)}
+  <div class="row" style="margin-bottom:14px">
+    <input class="input grow" style="max-width:340px;border-radius:999px" placeholder="Rechercher (nom, ville, université…)" value="${esc(UI.q)}" data-i="q">
+    <div class="chips"><button class="chip ${UI.mView==='cards'?'on':''}" data-a="mView" data-v="cards">Cartes</button><button class="chip ${UI.mView==='table'?'on':''}" data-a="mView" data-v="table">Tableau comparatif</button></div>
+  </div>
+  <div class="chips" style="margin-bottom:16px"><button class="chip ${UI.stF==='all'?'on':''}" data-a="stF" data-v="all">Tous</button>${STATUSES.map(s=>`<button class="chip ${UI.stF===s.id?'on':''}" data-a="stF" data-v="${s.id}">${s.l} (${S.masters.filter(m=>m.status===s.id).length})</button>`).join('')}</div>
+  <div id="mlist">${mastersListHTML()}</div>`;
+};
+function masterDetail(m){
+  const st=statusOf(m.status),p=reqPct(m);
+  const letters=S.letters.filter(l=>l.masterId===m.id);
+  const missing=DEFAULT_REQS.filter(r=>!(m.reqs||[]).some(x=>x.name.toLowerCase()===r.toLowerCase()));
+  const info=[['Parcours',m.parcours],['Spécialisation',m.spec],['Plateforme',m.platform],['Ouverture',fmtDate(m.openDate)],['Date limite',m.deadline?`${fmtDate(m.deadline)} (${dlLabel(daysUntil(m.deadline))})`:''],['Entretien',fmtDate(m.interview)],['Résultats',fmtDate(m.resultDate)],['Frais',m.fees],['Places',m.places],['Contact',m.contact]].filter(x=>x[1]);
+  return `<button class="btn xs ghost" data-a="back" style="margin-bottom:14px">← Mes masters</button>
+  <div class="card dark" style="margin-bottom:16px">
+    <div class="row between"><span class="tag st-${st.id}">${st.l}</span><button class="star ${m.fav?'on':''}" data-a="fav" data-id="${m.id}">★</button></div>
+    <h1 style="margin-top:10px;color:#fff">${esc(m.name)}</h1>
+    <p class="muted" style="margin:0 0 14px">${esc(m.univ||'Université à préciser')}${m.city?' · '+esc(m.city):''}</p>
+    <div class="row">
+      ${m.link?`<a class="btn gold" href="${esc(normUrl(m.link))}" target="_blank" rel="noopener">Ouvrir le site officiel ↗</a>`:`<button class="btn gold" data-a="editMaster" data-id="${m.id}">＋ Ajouter le lien officiel</button>`}
+      <select class="input" style="width:auto;border-radius:999px;padding:8px 14px" data-c="status" data-id="${m.id}">${STATUSES.map(s=>`<option value="${s.id}" ${s.id===m.status?'selected':''}>${s.l}</option>`).join('')}</select>
+      <button class="btn ghost sm" data-a="editMaster" data-id="${m.id}">Modifier</button>
+      <button class="btn danger sm" data-a="delMaster" data-id="${m.id}">Supprimer</button>
+    </div>
+  </div>
+  <div class="grid g2">
+    <div>
+      <div class="card" style="margin-bottom:16px"><h3>Infos clés</h3>${info.length?`<div class="info">${info.map(([k,v])=>`<div><small>${k}</small>${esc(v)}</div>`).join('')}</div>`:empty('Aucune info pour l’instant.',`<button class="btn sm" data-a="editMaster" data-id="${m.id}">Compléter la fiche</button>`)}</div>
+      <div class="card" style="margin-bottom:16px"><h3>Conditions d’admission</h3><p class="pre small">${esc(m.conditions||'—')}</p><div class="sep"></div><h3>Prérequis</h3><p class="pre small">${esc(m.prereq||'—')}</p></div>
+      <div class="card"><h3>Mes notes</h3><textarea class="input" rows="6" placeholder="Ce qui me plaît, les cours, les profs, mes questions…" data-i="mNotes" data-id="${m.id}">${esc(m.notes||'')}</textarea><p class="tiny muted" style="margin:6px 0 0">Enregistré automatiquement</p></div>
+    </div>
+    <div>
+      <div class="card pink" style="margin-bottom:16px">
+        <div class="ch"><h3>Documents demandés</h3><span class="small"><b>${p}%</b> prêt</span></div>${bar(p)}
+        <div style="margin-top:12px">${(m.reqs||[]).length?m.reqs.map(r=>reqHTML(m,r)).join(''):empty('Ajoute les pièces demandées par ce master.')}</div>
+        <div class="row" style="margin-top:8px"><input class="input grow" id="newReq" placeholder="Autre document demandé…" data-enter="addReq" data-id="${m.id}"><button class="btn sm" data-a="addReq" data-id="${m.id}">Ajouter</button></div>
+        ${missing.length?`<p class="tiny muted" style="margin:10px 0 6px">Ajout rapide :</p><div class="chips">${missing.map(r=>`<button class="chip" data-a="quickReq" data-id="${m.id}" data-n="${esc(r)}">＋ ${esc(r)}</button>`).join('')}</div>`:''}
+      </div>
+      <div class="card"><div class="ch"><h3>Mes lettres pour ce master</h3><button class="btn sm" data-a="newLetter" data-mid="${m.id}">Écrire ma lettre</button></div>
+        ${letters.length?letters.map(l=>`<div class="item list-click" data-a="openLetter" data-id="${l.id}"><div class="t"><b>${esc(l.title||'Lettre sans titre')}</b><div class="tiny muted">${wordCount(l.body)} mots · ${esc(l.status||'Brouillon')}</div></div><span>→</span></div>`).join(''):empty('Pas encore de lettre. L’assistant t’aide à la rédiger ✨')}
+      </div>
+    </div>
+  </div>`;
+}
+function reqHTML(m,r){
+  const d=r.docId?getDoc(r.docId):null;
+  const opts=S.docs.map(x=>`<option value="${x.id}" ${x.id===r.docId?'selected':''}>${esc(x.name)}${x.version?' ('+esc(x.version)+')':''}</option>`).join('');
+  return `<div class="item ${r.done?'done':''}">
+    <input type="checkbox" class="check" data-c="reqDone" data-id="${m.id}" data-r="${r.id}" ${r.done?'checked':''}>
+    <div class="t"><span class="nm">${esc(r.name)}</span>
+      ${d&&d.fileId?`<div><a class="file" data-file="${d.fileId}" target="_blank" rel="noopener">📄 ${esc(d.fileName||d.name)}</a></div>`:''}
+      ${S.docs.length?`<select class="input" style="margin-top:6px;padding:5px 8px;font-size:.78rem" data-c="reqLink" data-id="${m.id}" data-r="${r.id}"><option value="">Lier un document de ma bibliothèque…</option>${opts}</select>`:''}
+    </div>
+    <button class="lnk" data-a="reqAttach" data-id="${m.id}" data-r="${r.id}" title="Joindre un fichier">📎</button>
+    <button class="lnk" data-a="delReq" data-id="${m.id}" data-r="${r.id}" title="Retirer">✕</button>
+  </div>`;
+}
+function masterForm(m={}){
+  return `<div class="fg">
+    ${F.text('name','Nom du master *',m.name,'Ex : Master Droit de la propriété intellectuelle','full')}
+    ${F.text('univ','Université',m.univ,'Ex : Université Paris 1')}${F.text('city','Ville',m.city,'Ex : Paris')}
+    ${F.text('parcours','Parcours',m.parcours)}${F.text('spec','Spécialisation',m.spec)}
+    ${F.text('link','Lien officiel',m.link,'https://…','full')}
+    ${F.sel('platform','Plateforme',PLATFORMS,m.platform||PLATFORMS[0])}${F.sel('status','Statut',STATUSES.map(s=>[s.id,s.l]),m.status||'etudier')}
+    ${F.date('openDate','Ouverture des candidatures',m.openDate)}${F.date('deadline','Date limite',m.deadline)}
+    ${F.date('interview','Entretien',m.interview)}${F.date('resultDate','Résultats',m.resultDate)}
+    ${F.text('fees','Frais',m.fees,'Ex : 250 € / an')}${F.text('places','Nombre de places',m.places)}
+    ${F.text('contact','Contact (mail du secrétariat…)',m.contact,'','full')}
+    ${F.area('conditions','Conditions d’admission',m.conditions,'Licence requise, mention, entretien…')}
+    ${F.area('prereq','Prérequis',m.prereq,'Matières, niveau de langue, stages…')}
+  </div>`;
+}
+Object.assign(ACT,{
+  newMaster:()=>modal('Nouveau master',masterForm(),d=>{
+    if(!d.name){toast('Donne un nom au master');return false;}
+    const m={id:uid(),...d,fav:false,notes:'',reqs:['CV','Lettre de motivation','Relevés de notes de licence'].map(n=>({id:uid(),name:n,done:false,docId:null})),createdAt:Date.now()};
+    S.masters.push(m);save();UI.tab='masters';UI.mid=m.id;render();toast('Master ajouté 🎓');
+  }),
+  editMaster:el=>{const m=getM(el.dataset.id);modal('Modifier le master',masterForm(m),d=>{if(!d.name){toast('Le nom est obligatoire');return false;}Object.assign(m,d);save();refresh();toast('Modifié ✓');});},
+  delMaster:el=>{const m=getM(el.dataset.id);if(!confirm(`Supprimer « ${m.name} » ?`))return;S.masters=S.masters.filter(x=>x.id!==m.id);S.letters.forEach(l=>{if(l.masterId===m.id)l.masterId='';});S.events.forEach(e=>{if(e.mid===m.id)e.mid='';});UI.mid=null;save();render();toast('Master supprimé');},
+  openMaster:el=>{UI.tab='masters';UI.mid=el.dataset.id;render();window.scrollTo({top:0,behavior:'smooth'});},
+  back:()=>{UI.mid=null;render();},
+  fav:el=>{const m=getM(el.dataset.id);m.fav=!m.fav;save();refresh();},
+  mView:el=>{UI.mView=el.dataset.v;refresh();},
+  stF:el=>{UI.stF=el.dataset.v;refresh();},
+  addReq:el=>{const m=getM(el.dataset.id),i=$('#newReq');const n=i.value.trim();if(!n)return;m.reqs=m.reqs||[];m.reqs.push({id:uid(),name:n,done:false,docId:null});save();refresh();setTimeout(()=>{const x=$('#newReq');if(x)x.focus();},30);},
+  quickReq:el=>{const m=getM(el.dataset.id);m.reqs=m.reqs||[];m.reqs.push({id:uid(),name:el.dataset.n,done:false,docId:null});save();refresh();},
+  delReq:el=>{const m=getM(el.dataset.id);m.reqs=m.reqs.filter(r=>r.id!==el.dataset.r);save();refresh();},
+  reqAttach:async el=>{
+    const m=getM(el.dataset.id),r=m.reqs.find(x=>x.id===el.dataset.r);
+    const file=await pickFile(); if(!file)return;
+    const f=await putFile(file); if(!f)return;
+    const doc={id:uid(),name:`${r.name} – ${m.name}`,cat:guessCat(r.name),version:'v1',date:dkey(),notes:'',...f};
+    S.docs.push(doc); r.docId=doc.id; r.done=true; save(); refresh(); toast('Fichier joint et rangé dans tes documents 📄');
+  }
+});
+Object.assign(CHG,{
+  status:el=>{const m=getM(el.dataset.id);m.status=el.value;save();refresh();if(m.status==='acceptee')toast('Félicitations ma reine 👑');},
+  reqDone:el=>{const m=getM(el.dataset.id);const r=m.reqs.find(x=>x.id===el.dataset.r);r.done=el.checked;save();refresh();},
+  reqLink:el=>{const m=getM(el.dataset.id);const r=m.reqs.find(x=>x.id===el.dataset.r);r.docId=el.value||null;if(r.docId)r.done=true;save();refresh();}
+});
+Object.assign(INP,{
+  q:el=>{UI.q=el.value;const box=$('#mlist');if(box){box.innerHTML=mastersListHTML();hydrate(box);}},
+  mNotes:el=>{const m=getM(el.dataset.id);m.notes=el.value;save();}
+});
+
+/* =====================================================
+   CANDIDATURES (kanban)
+   ===================================================== */
+VIEWS.candidatures=()=>{
+  return `${head('Suivi','Mes candidatures','Glisse une carte d’une colonne à l’autre (ou change le statut avec le menu).',`<button class="btn" data-a="newMaster">＋ Ajouter un master</button>`)}
+  ${S.masters.length?`<div class="kanban">${STATUSES.map(s=>{const ms=S.masters.filter(m=>m.status===s.id);
+    return `<div class="col" data-col="${s.id}"><h4><span class="tag st-${s.id}">${s.l}</span><span class="muted">${ms.length}</span></h4>
+      ${ms.map(m=>`<div class="kc" draggable="true" data-kid="${m.id}"><div data-a="openMaster" data-id="${m.id}" style="cursor:pointer"><b class="small">${esc(m.name)}</b><div class="tiny muted">${esc(m.univ||'')}${m.city?' · '+esc(m.city):''}</div>
+        ${m.deadline?`<div class="tiny ${dlClass(daysUntil(m.deadline))}">Limite : ${dlLabel(daysUntil(m.deadline))}</div>`:''}${bar(reqPct(m))}</div>
+        <select data-c="status" data-id="${m.id}">${STATUSES.map(x=>`<option value="${x.id}" ${x.id===m.status?'selected':''}>${x.l}</option>`).join('')}</select></div>`).join('')}
+    </div>`;}).join('')}</div>`:empty('Ajoute des masters pour suivre tes candidatures ici.',`<button class="btn" data-a="newMaster">＋ Ajouter un master</button>`)}`;
+};
+AFTER.candidatures=root=>{
+  let dragId=null;
+  $$('.kc',root).forEach(c=>{
+    c.addEventListener('dragstart',e=>{dragId=c.dataset.kid;c.classList.add('drag');try{e.dataTransfer.setData('text/plain',dragId);}catch(_){}});
+    c.addEventListener('dragend',()=>c.classList.remove('drag'));
+  });
+  $$('.col',root).forEach(col=>{
+    col.addEventListener('dragover',e=>{e.preventDefault();col.classList.add('over');});
+    col.addEventListener('dragleave',()=>col.classList.remove('over'));
+    col.addEventListener('drop',e=>{e.preventDefault();col.classList.remove('over');const m=getM(dragId);if(m&&m.status!==col.dataset.col){m.status=col.dataset.col;save();refresh();if(m.status==='acceptee')toast('Félicitations ma reine 👑');}});
+  });
+};
+
+/* =====================================================
+   LETTRES DE MOTIVATION
+   ===================================================== */
+function letterChecks(l){
+  const t=l.body||'', low=t.toLowerCase(), m=getM(l.masterId), wc=wordCount(t);
+  const starts=(t.match(/(^|[.!?]\s+|\n\s*)je\b/gi)||[]).length;
+  const c=[
+    [/madame|monsieur/i.test(t),'Formule d’appel (Madame, Monsieur)'],
+    [m?low.includes(String(m.name).toLowerCase()):false, m?'Le nom exact du master est cité':'Lie la lettre à un master'],
+    [m&&m.univ?low.includes(String(m.univ).toLowerCase()):!!(m&&!m.univ), 'L’université est citée'],
+    [wc>=250&&wc<=550,`Longueur idéale : 250 à 550 mots (actuellement ${wc})`],
+    [/agr[ée]er|salutations|considération|respectueuses/i.test(t),'Formule de politesse finale'],
+    [!/\[à compléter/i.test(t)&&!/\[.*?\]/.test(t),'Aucun passage « [à compléter] » restant'],
+    [starts<=6,`Pas trop de phrases qui commencent par « Je » (${starts})`]
+  ];
+  if(m&&m.parcours)c.splice(3,0,[low.includes(String(m.parcours).toLowerCase()),'Le parcours est cité']);
+  return c;
+}
+function checksHTML(l){const c=letterChecks(l);const ok=c.filter(x=>x[0]).length;
+  return `<div class="ch"><h3>Checklist</h3><span class="tag">${ok}/${c.length}</span></div>${bar(Math.round(ok/c.length*100))}<div style="margin-top:10px">${c.map(([v,txt])=>`<div class="ck ${v?'ok':'no'}"><i>${v?'✓':'·'}</i><span>${esc(txt)}</span></div>`).join('')}</div>`;}
+const TIPS=`<details open><summary>La méthode « Vous / Moi / Nous »</summary>
+  <div class="tips"><p><b>1. Vous</b> : montre que tu connais le master (cours précis, spécialité, débouchés, équipe pédagogique).</p>
+  <p><b>2. Moi</b> : ton parcours, tes expériences (stages, jobs, assos, projets) et les compétences qu’elles t’ont apportées, avec des exemples concrets.</p>
+  <p><b>3. Nous</b> : ce que ce master va t’apporter, ce que tu vas lui apporter, et ton projet professionnel.</p></div></details>
+  <details><summary>Conseils pratiques</summary><div class="tips">
+  <p>• Une lettre par master : adapte toujours le nom, le parcours et les cours cités.</p>
+  <p>• Une page maximum, 3 ou 4 paragraphes.</p>
+  <p>• Des preuves plutôt que des adjectifs : « j’ai géré… » vaut mieux que « je suis organisée ».</p>
+  <p>• Relis à voix haute et fais relire par quelqu’un.</p>
+  <p>• Sur Mon Master, la lettre est souvent un champ texte limité : vérifie le nombre de caractères demandé.</p></div></details>`;
+VIEWS.lettres=()=>{
+  if(UI.lid&&!getL(UI.lid))UI.lid=null;
+  if(!UI.lid&&S.letters.length)UI.lid=S.letters[0].id;
+  const l=UI.lid?getL(UI.lid):null;
+  const side=`<div class="card"><button class="btn" style="width:100%;margin-bottom:12px" data-a="newLetter">＋ Nouvelle lettre</button>
+    ${S.letters.length?S.letters.map(x=>{const m=getM(x.masterId);return `<div class="litem ${x.id===UI.lid?'on':''}" data-a="openLetter" data-id="${x.id}"><b class="small" data-ltitle="${x.id}">${esc(x.title||'Lettre sans titre')}</b><div class="tiny muted">${m?esc(m.name):'Aucun master'} · ${esc(x.status||'Brouillon')}</div></div>`;}).join(''):`<p class="small muted center">Aucune lettre pour l’instant.</p>`}</div>`;
+  if(!l)return `${head('Rédaction','Mes lettres de motivation','Écris, structure et exporte tes lettres en PDF.')}
+    <div class="grid g2">${side}<div class="card pink">${TIPS}</div></div>`;
+  const m=getM(l.masterId);
+  return `${head('Rédaction','Mes lettres de motivation','Enregistrement automatique pendant que tu écris.')}
+  <div class="lgrid">
+    <div>${side}</div>
+    <div class="card">
+      <div class="fg">
+        <div class="field full"><label>Titre</label><input value="${esc(l.title||'')}" data-i="lTitle" placeholder="Ex : Lettre Master PI – Paris 1"></div>
+        <div class="field"><label>Master</label><select data-c="lMaster"><option value="">— Aucun —</option>${S.masters.map(x=>`<option value="${x.id}" ${x.id===l.masterId?'selected':''}>${esc(x.name)}${x.univ?' – '+esc(x.univ):''}</option>`).join('')}</select></div>
+        <div class="field"><label>Statut</label><select data-c="lStatus">${['Brouillon','À relire','Finalisée','Envoyée'].map(s=>`<option ${s===(l.status||'Brouillon')?'selected':''}>${s}</option>`).join('')}</select></div>
+      </div>
+      <div class="row" style="margin-bottom:10px">
+        <button class="btn gold sm" data-a="assistant">✨ Assistant de rédaction</button>
+        <button class="btn ghost sm" data-a="template">Insérer la structure</button>
+        <button class="btn black sm" data-a="printLetter">Exporter en PDF</button>
+      </div>
+      <textarea class="editor" data-i="lBody" placeholder="Madame, Monsieur,&#10;&#10;Commence à écrire ici, ou utilise l’assistant ✨">${esc(l.body||'')}</textarea>
+      <div class="row between small muted" style="margin-top:8px"><span id="wc">${wordCount(l.body)} mots · ${(l.body||'').length} caractères</span><span>Enregistré ✓</span></div>
+      <div class="sep"></div>
+      <div class="row">
+        ${l.fileId?`<a class="btn ghost sm" data-file="${l.fileId}" target="_blank" rel="noopener">📄 ${esc(l.fileName||'PDF final')}</a><button class="lnk" data-a="lDetach">Retirer le PDF</button>`:`<button class="btn ghost sm" data-a="lAttach">📎 Joindre le PDF final</button>`}
+        <div class="grow"></div>
+        <button class="btn ghost sm" data-a="dupLetter">Dupliquer</button>
+        <button class="btn danger sm" data-a="delLetter">Supprimer</button>
+      </div>
+      ${m?`<p class="tiny muted" style="margin:10px 0 0">Pour : <a href="#" data-a="openMaster" data-id="${m.id}">${esc(m.name)}</a>${m.link?` · <a href="${esc(normUrl(m.link))}" target="_blank" rel="noopener" data-stop>site officiel ↗</a>`:''}</p>`:''}
+    </div>
+    <div class="lside2"><div class="card" id="checklist" style="margin-bottom:16px">${checksHTML(l)}</div><div class="card pink">${TIPS}</div></div>
+  </div>`;
+};
+function curL(){return getL(UI.lid);}
+function templateText(l){const m=getM(l.masterId);
+  return `[Prénom Nom]
+[Adresse]
+[Téléphone] – [E-mail]
+
+${m&&m.univ?m.univ:'[Université]'}
+${m?'Master '+m.name.replace(/^master\s+/i,''):'[Nom du master]'}
+
+Objet : Candidature au ${m?'Master '+m.name.replace(/^master\s+/i,''):'[nom du master]'}${m&&m.parcours?' – parcours '+m.parcours:''}
+
+Madame, Monsieur,
+
+[Paragraphe 1 — VOUS : pourquoi ce master précisément ? Cours, spécialité, débouchés qui t’attirent.]
+
+[Paragraphe 2 — MOI : ton parcours, tes expériences et les compétences qu’elles t’ont apportées, avec un exemple concret.]
+
+[Paragraphe 3 — NOUS : ton projet professionnel et ce que ce master va t’apporter.]
+
+Je me tiens à votre disposition pour un entretien afin de vous exposer plus en détail ma motivation.
+
+Je vous prie d’agréer, Madame, Monsieur, l’expression de mes salutations distinguées.
+
+[Prénom Nom]`;}
+function buildDraft(a,m){
+  const nm=m?'Master '+m.name.replace(/^master\s+/i,''):'[nom du master]';
+  const univ=m&&m.univ?m.univ:'[université]';
+  const fill=(v,ph)=>v&&v.trim()?v.trim().replace(/\.$/,''):`[à compléter : ${ph}]`;
+  return `${a.who||'[Prénom Nom]'}
+
+${univ}
+Objet : Candidature au ${nm}${m&&m.parcours?' – parcours '+m.parcours:''}
+
+Madame, Monsieur,
+
+Actuellement ${fill(a.formation,'ta formation actuelle')}, je souhaite intégrer le ${nm} proposé par ${univ}${m&&m.city?' à '+m.city:''}. ${fill(a.why,'pourquoi ce domaine te passionne')}.
+
+Votre formation retient particulièrement mon attention : ${fill(a.attrait,'les cours, la spécialité ou les débouchés qui t’attirent dans ce master')}. Elle correspond pleinement à ce que je recherche pour approfondir mes connaissances et me spécialiser.
+
+Au cours de mon parcours, ${fill(a.exp,'tes stages, jobs, projets ou engagements associatifs')}. Ces expériences m’ont permis de développer ${fill(a.skills,'tes compétences, avec un exemple concret')}, des qualités que je souhaite mettre au service de votre formation.
+
+À terme, ${fill(a.projet,'ton projet professionnel')}. Le ${nm} représente pour moi l’étape essentielle pour concrétiser ce projet, et je suis convaincue que ${fill(a.apport,'ce que tu apporteras à la promotion')}.
+
+Je me tiens à votre disposition pour un entretien afin de vous exposer plus en détail ma motivation.
+
+Je vous prie d’agréer, Madame, Monsieur, l’expression de mes salutations distinguées.
+
+${a.who||'[Prénom Nom]'}`;
+}
+function updLetterLive(){const l=curL();if(!l)return;const wc=$('#wc');if(wc)wc.textContent=`${wordCount(l.body)} mots · ${(l.body||'').length} caractères`;const ck=$('#checklist');if(ck)ck.innerHTML=checksHTML(l);}
+Object.assign(ACT,{
+  newLetter:el=>{const mid=el.dataset.mid||'';const m=getM(mid);const l={id:uid(),title:m?`Lettre – ${m.name}`:'Nouvelle lettre',masterId:mid,status:'Brouillon',body:'',createdAt:Date.now(),answers:{}};S.letters.unshift(l);UI.lid=l.id;save();go('lettres');},
+  openLetter:el=>{UI.lid=el.dataset.id;if(UI.tab!=='lettres')go('lettres');else refresh();},
+  template:()=>{const l=curL();if(l.body&&l.body.trim()&&!confirm('Remplacer le texte actuel par la structure ?'))return;l.body=templateText(l);save();refresh();},
+  printLetter:()=>{const l=curL();if(!l.body||!l.body.trim()){toast('Ta lettre est vide');return;}
+    $('#print-area').innerHTML=`<div class="paper">${esc(l.body)}</div>`;document.title=l.title||'Lettre de motivation';window.print();setTimeout(()=>{document.title=TITLE;},1500);},
+  dupLetter:()=>{const l=curL();const c={...l,id:uid(),title:(l.title||'Lettre')+' (copie)',status:'Brouillon',fileId:null,fileName:null,createdAt:Date.now()};S.letters.unshift(c);UI.lid=c.id;save();refresh();toast('Lettre dupliquée — adapte-la à un autre master');},
+  delLetter:async()=>{const l=curL();if(!confirm('Supprimer cette lettre ?'))return;if(l.fileId)await removeFile(l.fileId);S.letters=S.letters.filter(x=>x.id!==l.id);UI.lid=null;save();refresh();},
+  lAttach:async()=>{const l=curL();const file=await pickFile('application/pdf,.doc,.docx,.odt');if(!file)return;const f=await putFile(file);if(!f)return;l.fileId=f.fileId;l.fileName=f.fileName;
+    const m=getM(l.masterId);S.docs.push({id:uid(),name:l.title||'Lettre de motivation',cat:'Lettre de motivation',version:'finale',date:dkey(),notes:m?'Pour '+m.name:'',...f,fileId:null,linkedLetter:l.id,sharedFile:f.fileId});
+    save();refresh();toast('PDF joint 📄');},
+  lDetach:async()=>{const l=curL();if(!confirm('Retirer le PDF joint ?'))return;S.docs=S.docs.filter(d=>d.linkedLetter!==l.id);await removeFile(l.fileId);l.fileId=null;l.fileName=null;save();refresh();},
+  assistant:()=>{const l=curL();const m=getM(l.masterId);const a=l.answers||{};
+    modal('✨ Assistant de rédaction',`<p class="small muted" style="margin-top:0">Réponds simplement, avec tes mots : je transforme tes réponses en brouillon structuré${m?` pour <b>${esc(m.name)}</b>`:''}. Ce que tu laisses vide sera marqué « [à compléter] ».</p>
+      ${m?'':'<p class="small" style="color:var(--rasp)">Astuce : lie d’abord la lettre à un master pour que son nom et son université soient ajoutés automatiquement.</p>'}
+      ${F.text('who','Prénom et nom',a.who||S.name)}
+      ${F.text('formation','Ta formation actuelle',a.formation,'Ex : en troisième année de licence de droit à l’Université de Lille')}
+      ${F.area('why','Pourquoi ce domaine ?',a.why,'Ex : le droit de la propriété intellectuelle me passionne depuis mon cours de L2…',2)}
+      ${F.area('attrait','Ce qui t’attire dans CE master',a.attrait,'Ex : le cours de droit des marques, la clinique juridique, l’alternance en M2…',2)}
+      ${F.area('exp','Tes expériences',a.exp,'Ex : j’ai effectué un stage de deux mois dans un cabinet spécialisé…',2)}
+      ${F.area('skills','Les compétences acquises (avec un exemple)',a.skills,'Ex : une grande rigueur dans la recherche juridique, en rédigeant des notes pour les avocats…',2)}
+      ${F.area('projet','Ton projet professionnel',a.projet,'Ex : je souhaite devenir juriste en propriété intellectuelle dans une maison de luxe',2)}
+      ${F.area('apport','Ce que tu apporteras à la promotion',a.apport,'Ex : ma curiosité, mon engagement associatif et ma capacité à travailler en équipe…',2)}`,
+      d=>{l.answers=d;if(l.body&&l.body.trim()&&!confirm('Remplacer le texte actuel par le brouillon généré ?')){save();return;}l.body=buildDraft(d,m);save();refresh();toast('Brouillon prêt ✨ Relis et personnalise-le');},{save:'Générer mon brouillon'});}
+});
+Object.assign(CHG,{
+  lMaster:el=>{const l=curL();l.masterId=el.value;save();refresh();},
+  lStatus:el=>{const l=curL();l.status=el.value;save();const t=$(`.litem.on .tiny`);if(t){const m=getM(l.masterId);t.textContent=`${m?m.name:'Aucun master'} · ${l.status}`;}}
+});
+Object.assign(INP,{
+  lBody:el=>{const l=curL();l.body=el.value;save();updLetterLive();},
+  lTitle:el=>{const l=curL();l.title=el.value;save();const t=$(`[data-ltitle="${l.id}"]`);if(t)t.textContent=l.title||'Lettre sans titre';updLetterLive();}
+});
+
+/* =====================================================
+   DOCUMENTS
+   ===================================================== */
+function docFileId(d){return d.fileId||d.sharedFile||null;}
+function docUses(d){return S.masters.filter(m=>(m.reqs||[]).some(r=>r.docId===d.id));}
+VIEWS.documents=()=>{
+  const list=S.docs.filter(d=>UI.docCat==='all'||d.cat===UI.docCat).sort((a,b)=>DOC_CATS.indexOf(a.cat)-DOC_CATS.indexOf(b.cat)||String(b.date).localeCompare(String(a.date)));
+  return `${head('Bibliothèque','Mes documents','CV, lettres, relevés, diplômes… Garde toutes tes versions au même endroit.',`<button class="btn" data-a="newDoc">＋ Ajouter un document</button>`)}
+  <div class="chips" style="margin-bottom:16px"><button class="chip ${UI.docCat==='all'?'on':''}" data-a="docCat" data-v="all">Tous (${S.docs.length})</button>${DOC_CATS.map(c=>`<button class="chip ${UI.docCat===c?'on':''}" data-a="docCat" data-v="${esc(c)}">${c} (${S.docs.filter(d=>d.cat===c).length})</button>`).join('')}</div>
+  ${list.length?`<div class="grid gauto">${list.map(d=>{const fid=docFileId(d),uses=docUses(d);
+    return `<div class="dcard"><div class="row nowrap"><div class="dic">${esc((d.fileName||'').split('.').pop().slice(0,4).toUpperCase()||'DOC')}</div><div class="grow"><b class="small">${esc(d.name)}</b><div class="tiny muted">${esc(d.cat)}${d.version?' · '+esc(d.version):''}${d.date?' · '+fmtDate(d.date):''}</div></div></div>
+      ${d.notes?`<p class="tiny muted" style="margin:0">${esc(d.notes)}</p>`:''}
+      ${uses.length?`<p class="tiny" style="margin:0">Utilisé pour : ${uses.map(m=>esc(m.name)).join(', ')}</p>`:''}
+      <div class="row" style="margin-top:4px">
+        ${fid?`<a class="btn xs black" data-file="${fid}" target="_blank" rel="noopener">Ouvrir</a><a class="btn xs ghost" data-file="${fid}" download="${esc(d.fileName||d.name)}">Télécharger</a>`:'<span class="tiny muted">Pas de fichier</span>'}
+        ${d.linkedLetter?'':`<button class="btn xs gold" data-a="newVersion" data-id="${d.id}">Nouvelle version</button>`}
+        <div class="grow"></div>
+        ${d.linkedLetter?'':`<button class="lnk" data-a="editDoc" data-id="${d.id}">Modifier</button><button class="lnk" data-a="delDoc" data-id="${d.id}">✕</button>`}
+      </div></div>`;}).join('')}</div>`:empty('Aucun document ici. Ajoute ton CV, tes relevés, tes diplômes…',`<button class="btn" data-a="newDoc">＋ Ajouter un document</button>`)}`;
+};
+function docForm(d={}){return `<div class="fg">${F.text('name','Nom du document *',d.name,'Ex : CV juriste')}${F.sel('cat','Catégorie',DOC_CATS,d.cat||'CV')}${F.text('version','Version',d.version||'v1','Ex : v2, version anglais…')}${F.date('date','Date',d.date||dkey())}${F.area('notes','Notes',d.notes,'Ex : version adaptée aux masters de droit des affaires',2)}${F.file(d.fileId?'Remplacer le fichier (facultatif)':'Fichier (PDF, image, Word…)')}</div>`;}
+async function saveDocFromForm(d,form,target){
+  const input=$('input[type=file]',form);const file=input&&input.files[0];
+  if(!d.name){toast('Donne un nom au document');return false;}
+  if(file){const f=await putFile(file);if(!f)return false;if(target.fileId)await removeFile(target.fileId);Object.assign(target,f);}
+  Object.assign(target,{name:d.name,cat:d.cat,version:d.version,date:d.date,notes:d.notes});return true;
+}
+Object.assign(ACT,{
+  docCat:el=>{UI.docCat=el.dataset.v;refresh();},
+  newDoc:()=>modal('Nouveau document',docForm(),async(d,form)=>{const doc={id:uid()};const ok=await saveDocFromForm(d,form,doc);if(!ok)return false;S.docs.push(doc);save();refresh();toast('Document ajouté 📄');}),
+  editDoc:el=>{const doc=getDoc(el.dataset.id);modal('Modifier le document',docForm(doc),async(d,form)=>{const ok=await saveDocFromForm(d,form,doc);if(!ok)return false;save();refresh();});},
+  newVersion:el=>{const src=getDoc(el.dataset.id);const n=parseInt(String(src.version||'').replace(/\D/g,''))||1;
+    modal('Nouvelle version',docForm({name:src.name,cat:src.cat,version:'v'+(n+1),notes:''}),async(d,form)=>{const doc={id:uid()};const ok=await saveDocFromForm(d,form,doc);if(!ok)return false;S.docs.push(doc);save();refresh();toast('Nouvelle version enregistrée');});},
+  delDoc:async el=>{const doc=getDoc(el.dataset.id);if(!confirm(`Supprimer « ${doc.name} » ?`))return;if(doc.fileId)await removeFile(doc.fileId);
+    S.masters.forEach(m=>(m.reqs||[]).forEach(r=>{if(r.docId===doc.id){r.docId=null;}}));S.docs=S.docs.filter(x=>x.id!==doc.id);save();refresh();}
+});
+
+/* =====================================================
+   ÉCHÉANCES
+   ===================================================== */
+function evHTML(e){const d=parseKey(e.date);
+  return `<div class="ev ${e.mid?'list-click':''}" ${e.mid?`data-a="openMaster" data-id="${e.mid}"`:''}><div class="date"><b>${d.getDate()}</b><span>${MONTHS_S[d.getMonth()]}</span></div>
+   <div class="grow"><b class="small">${esc(e.title)}</b><div class="tiny muted">${esc(e.sub||'')} · ${e.kind}</div></div>
+   <span class="small ${dlClass(e.days)}">${dlLabel(e.days)}</span>${e.eid?`<button class="lnk" data-a="delEvent" data-id="${e.eid}" title="Supprimer">✕</button>`:''}</div>`;}
+VIEWS.echeances=()=>{
+  const all=allDeadlines(),up=all.filter(e=>e.days>=0),past=all.filter(e=>e.days<0).reverse();
+  const groups={};up.forEach(e=>{const d=parseKey(e.date);const k=`${MONTHS[d.getMonth()]} ${d.getFullYear()}`;(groups[k]=groups[k]||[]).push(e);});
+  return `${head('Calendrier','Mes échéances','Les dates de tes fiches master s’ajoutent ici automatiquement.',`<button class="btn ghost" data-a="ics">Ajouter à mon calendrier</button><button class="btn" data-a="newEvent">＋ Date perso</button>`)}
+  ${up.length?Object.entries(groups).map(([k,evs])=>`<div class="mhd">${k}</div><div class="tl">${evs.map(evHTML).join('')}</div>`).join(''):empty('Aucune date à venir.')}
+  ${past.length?`<div style="margin-top:20px"><button class="btn xs ghost" data-a="togglePast">${UI.showPast?'Masquer':'Afficher'} les dates passées (${past.length})</button>${UI.showPast?`<div class="tl" style="margin-top:10px;opacity:.7">${past.map(evHTML).join('')}</div>`:''}</div>`:''}`;
+};
+function icsEsc(s){return String(s||'').replace(/[\\,;]/g,m=>'\\'+m).replace(/\n/g,'\\n');}
+Object.assign(ACT,{
+  newEvent:()=>modal('Nouvelle date',`<div class="fg">${F.text('title','Intitulé *','','Ex : Rendez-vous avec la responsable','full')}${F.date('date','Date *',dkey())}${F.sel('mid','Master lié',[['','— Aucun —'],...S.masters.map(m=>[m.id,m.name])])}${F.area('note','Note','','',2)}</div>`,d=>{
+    if(!d.title||!d.date){toast('Intitulé et date obligatoires');return false;}S.events.push({id:uid(),...d});save();refresh();}),
+  delEvent:el=>{S.events=S.events.filter(e=>e.id!==el.dataset.id);save();refresh();},
+  togglePast:()=>{UI.showPast=!UI.showPast;refresh();},
+  ics:()=>{const up=allDeadlines().filter(e=>e.days>=0);if(!up.length){toast('Aucune date à exporter');return;}
+    const stamp=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+    const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mes Masters 2027//FR','CALSCALE:GREGORIAN'];
+    up.forEach((e,i)=>{const d=e.date.replace(/-/g,'');const n=dkey(new Date(parseKey(e.date).getTime()+864e5)).replace(/-/g,'');
+      lines.push('BEGIN:VEVENT',`UID:${d}-${i}-${uid()}@mesmasters`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${d}`,`DTEND;VALUE=DATE:${n}`,`SUMMARY:${icsEsc(e.title+(e.sub?' – '+e.sub:''))}`,'END:VEVENT');});
+    lines.push('END:VCALENDAR');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/calendar'}));a.download='mes-echeances-masters.ics';document.body.appendChild(a);a.click();a.remove();toast('Fichier calendrier téléchargé 🗓️');}
+});
+
+/* =====================================================
+   VILLES
+   ===================================================== */
+VIEWS.villes=()=>{
+  const by={};S.masters.forEach(m=>{const c=(m.city||'').trim()||'Ville non précisée';(by[c]=by[c]||[]).push(m);});
+  const cities=Object.keys(by).sort((a,b)=>by[b].length-by[a].length);
+  return `${head('Où je pourrais vivre','Mes villes','Compare les villes de tes masters : logement, budget, ressenti.')}
+  ${cities.length?`<div class="grid gauto">${cities.map(c=>{const info=S.cities[c]||{};const rate=Number(info.rate)||0;
+    return `<div class="card"><div class="ch"><h3>${esc(c)}</h3><span class="tag">${by[c].length} master${by[c].length>1?'s':''}</span></div>
+      ${rate?`<div style="color:var(--gold);letter-spacing:2px">${'★'.repeat(rate)}<span style="color:#e8dde2">${'★'.repeat(5-rate)}</span></div>`:''}
+      ${info.rent?`<p class="small" style="margin:6px 0 0"><b>Loyer moyen :</b> ${esc(info.rent)}</p>`:''}
+      ${info.transport?`<p class="small" style="margin:4px 0 0"><b>Transports :</b> ${esc(info.transport)}</p>`:''}
+      ${info.notes?`<p class="small muted pre" style="margin:6px 0 0">${esc(info.notes)}</p>`:''}
+      <div class="sep"></div>
+      ${by[c].map(m=>`<div class="item list-click" data-a="openMaster" data-id="${m.id}"><div class="t small"><b>${esc(m.name)}</b><div class="tiny muted">${esc(m.univ||'')}</div></div><span class="tag st-${m.status}">${statusOf(m.status).l}</span></div>`).join('')}
+      <button class="btn xs ghost" data-a="editCity" data-c="${esc(c)}">${info.notes||info.rent?'Modifier mes notes':'＋ Mes notes sur la ville'}</button></div>`;}).join('')}</div>`:empty('Ajoute des masters avec leur ville pour les voir ici.')}`;
+};
+Object.assign(ACT,{
+  editCity:el=>{const c=el.dataset.c;const i=S.cities[c]||{};
+    modal(`Mes notes · ${esc(c)}`,`<div class="fg">${F.text('rent','Loyer moyen',i.rent,'Ex : 550 € pour un studio')}${F.sel('rate','Mon ressenti',[['0','—'],['1','★'],['2','★★'],['3','★★★'],['4','★★★★'],['5','★★★★★']],i.rate||'0')}${F.text('transport','Transports',i.transport,'Ex : TGV 1h de chez mes parents','full')}${F.area('notes','Notes',i.notes,'Résidences CROUS, ambiance, famille sur place…',4)}</div>`,
+    d=>{S.cities[c]=d;save();refresh();});}
+});
+
+/* =====================================================
+   RÉGLAGES & SAUVEGARDE
+   ===================================================== */
+VIEWS.reglages=()=>`${head('Mon espace','Réglages','')}
+  <div class="grid g2">
+    <div class="card"><h3>Mon prénom</h3><div class="row"><input class="input grow" id="setName" value="${esc(S.name)}" placeholder="Ton prénom" data-enter="saveName"><button class="btn" data-a="saveName">Enregistrer</button></div></div>
+    <div class="card pink"><h3>Mes données</h3><p class="small muted" style="margin-top:0">Tout est enregistré dans ce navigateur. Télécharge une sauvegarde de temps en temps (fichiers compris) pour ne rien perdre, ou pour tout retrouver sur un autre appareil.</p>
+      <div class="row"><button class="btn black" data-a="exportAll">Télécharger ma sauvegarde</button><button class="btn ghost" data-a="importAll">Restaurer</button></div>
+      <div class="sep"></div><button class="btn danger sm" data-a="resetAll">Tout effacer</button></div>
+  </div>`;
+function blobToDataURL(b){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(b);});}
+function allFileIds(){const ids=new Set();S.docs.forEach(d=>{if(d.fileId)ids.add(d.fileId);});S.letters.forEach(l=>{if(l.fileId)ids.add(l.fileId);});return [...ids];}
+Object.assign(ACT,{
+  saveName:()=>{S.name=$('#setName').value.trim();save();toast('Enregistré ✓');},
+  exportAll:async()=>{toast('Préparation de la sauvegarde…');const files={};
+    for(const id of allFileIds()){try{const b=await idbGet('files',id);if(b)files[id]={name:b.name||'',data:await blobToDataURL(b)};}catch(e){}}
+    const blob=new Blob([JSON.stringify({app:'mes-masters-chill',v:1,date:new Date().toISOString(),state:S,files})],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`sauvegarde-mes-masters-${dkey()}.json`;document.body.appendChild(a);a.click();a.remove();},
+  importAll:async()=>{const f=await pickFile('application/json,.json');if(!f)return;
+    try{const data=JSON.parse(await f.text());if(!data.state)throw new Error('fichier invalide');
+      if(!confirm('Remplacer toutes tes données actuelles par cette sauvegarde ?'))return;
+      if(DB&&data.files){for(const [id,fl] of Object.entries(data.files)){const blob=await (await fetch(fl.data)).blob();const file=new File([blob],fl.name||'fichier',{type:blob.type});await idbPut('files',id,file);}}
+      S=Object.assign(defaultState(),data.state);await persist();UI.mid=null;UI.lid=null;render();toast('Sauvegarde restaurée ✓');
+    }catch(e){toast('⚠️ Impossible de lire ce fichier');}},
+  resetAll:async()=>{if(!confirm('Effacer TOUTES tes données ? Cette action est définitive.'))return;for(const id of allFileIds())await removeFile(id);S=defaultState();await persist();UI.mid=null;UI.lid=null;go('accueil');}
+});
+
+/* =====================================================
+   DÉMARRAGE
+   ===================================================== */
+(async function boot(){
+  buildTabs();
+  await openDB();
+  let st=null;
+  try{if(DB)st=await idbGet('kv','state');}catch(e){}
+  if(!st){try{st=JSON.parse(localStorage.getItem(LS_KEY)||'null');}catch(e){}}
+  S=Object.assign(defaultState(),st||{});
+  render();
+  setTimeout(updateTabs,150);
+})();
+</script>
+</body>
+</html>
